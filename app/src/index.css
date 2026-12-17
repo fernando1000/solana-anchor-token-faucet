@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
+
+:root {
+  --bg: #e8e6e2;
+  --card: #f6f4f1;
+  --border: #c9c3bc;
+  --accent: #b83e18;
+  --accent-soft: #fdf1ea;
+  --text: #1f1a17;
+  --muted: #6b625b;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+
+.app { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+
+header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-bottom: 32px;
+}
+header h1 { margin: 4px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.eyebrow, .label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+}
+.eyebrow::before {
+  content: ""; display: block; width: 48px; height: 5px;
+  background: var(--accent); margin-bottom: 12px;
+}
+.address {
+  font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--accent);
+  background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px;
+}
+.connect { display: flex; gap: 8px; }
+
+.card {
+  background: var(--card); border: 3px solid var(--border); border-radius: 20px; padding: 28px;
+}
+
+button {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: 12px;
+  border: 2px solid var(--border); background: #fff; color: var(--text);
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.hint { color: var(--muted); }
+.error { color: var(--accent); font-weight: 600; margin: 0; }
+.stack { display: grid; gap: 14px; }
+.stack h2.label { margin: 0 0 4px; }
+
+.mint {
+  display: block; margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 15px;
+  color: var(--accent); text-decoration: none; word-break: break-all;
+}
+.mint:hover { text-decoration: underline; }
+
+.balance {
+  margin: 4px 0 0; font-family: "JetBrains Mono", monospace; font-size: 56px; font-weight: 600;
+}
+
+.claim { display: flex; align-items: center; gap: 16px; }
+.claim button { font-size: 18px; padding: 14px 28px; }
+.countdown { font-family: "JetBrains Mono", monospace; color: var(--muted); }
+
+.limit { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; }
+.limit .label { font-family: Inter, system-ui, sans-serif; }
+progress {
+  width: 100%; height: 14px; margin-top: 8px; appearance: none;
+  border: 2px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff;
+}
+progress::-webkit-progress-bar { background: #fff; }
+progress::-webkit-progress-value { background: var(--accent); transition: width 0.4s; }
+progress::-moz-progress-bar { background: var(--accent); }
